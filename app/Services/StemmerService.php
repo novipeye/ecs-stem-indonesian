@@ -57,7 +57,7 @@ class StemmerService
         if ($this->isInCorpus($word)) {
             return [
                 'root' => $word,
-                'status' => 'Kata merupakan repetitive word, ditangani secara khusus'
+                'status' => 'Kata merupakan kata-ulang, ditangani secara khusus'
             ];
         } 
 
@@ -135,13 +135,13 @@ class StemmerService
             }
         }
 
-        if($word = $originalWord){
-            $word = $this->removeInfix($word);
-            return [
-                'root' => $word,
-                'status' => 'Kata sisipan, ditangani secara khusus'
-            ];
-        }
+        // if($word = $originalWord){
+        //     $word = $this->removeInfix($word);
+        //     return [
+        //         'root' => $word,
+        //         'status' => 'Kata sisipan, ditangani secara khusus'
+        //     ];
+        // }
 
         return [
             'root' => $word,

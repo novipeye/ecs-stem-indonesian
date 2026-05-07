@@ -110,12 +110,21 @@ class StemmingController extends Controller
         $cleanText = preg_replace('/[^\p{L}\s]/u', '', $cleanText);
         $cleanText = preg_replace('/\s+/', ' ', $cleanText);
         $cleanText = trim($cleanText);
+
         $words = explode(' ', $cleanText);
         $stopwords = $this->loadStopwords();
+
+        // Filter stopwords
         $filtered = array_filter($words, function ($word) use ($stopwords) {
             return !in_array($word, $stopwords);
         });
-        return array_values($filtered);
+
+        // Hapus duplikat
+        $unique = array_unique($filtered);
+
+        sort($unique);
+
+        return array_values($unique);
     }
 
     private function loadStopwords(): array
